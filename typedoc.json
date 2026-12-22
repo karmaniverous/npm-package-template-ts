@@ -1,4 +1,6 @@
 {
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": ["@karmaniverous/repo-tools/typedoc/base.json"],
   "entryPoints": ["./src/index.ts"],
   "highlightLanguages": [
     "bash",
@@ -20,20 +22,5 @@
     "GitHub": "https://github.com/karmaniverous/npm-package-template-ts"
   },
   "out": "./docs/",
-  "plugin": ["typedoc-plugin-mdn-links", "typedoc-plugin-replace-text"],
-  "projectDocuments": ["./CHANGELOG.md"],
-  "replaceText": {
-    "replacements": [
-      {
-        "pattern": "<!-- TYPEDOC_EXCLUDE -->.*?<!-- /TYPEDOC_EXCLUDE -->",
-        "flags": "gis",
-        "replace": ""
-      }
-    ]
-  },
-  "searchInComments": true,
-  "searchInDocuments": true,
-  "validation": {
-    "notDocumented": true
-  }
+  "projectDocuments": ["./CHANGELOG.md"]
 }
