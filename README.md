@@ -217,7 +217,7 @@ The [CI workflow](https://github.com/karmaniverous/npm-package-template-ts/tree/
 
 - runs `npm run verify` on Linux & Windows, on the lowest Node version `engines.node` allows and the one in `.nvmrc`;
 - packs your package and proves that it installs, loads, type-checks & starts its CLIs;
-- scans your Git history for live secrets, and your runtime dependencies for serious advisories (this one also runs every week);
+- scans your Git history for live secrets, and your runtime dependencies for serious advisories (both also run every week);
 - publishes your [API documentation](#api-documentation) when you release.
 
 The workflow file lists the commands CI runs. To add a check of your own, add a `verify:repo` script to `package.json`: `npm run verify` runs it last.
@@ -246,7 +246,7 @@ The template uses [Lefthook](https://evilmartians.com/opensource/lefthook) to pe
 
 - If your branch name begins with a standard-format issue number (e.g. [GH-1](https://github.com/karmaniverous/npm-package-template-ts/issues/1)) it will prefix your commit message with the issue number. This is a great way to keep your commits organized and linked to the issues they address! Another `repo-tools` script does this.
 
-Add hooks of your own as `commands` in [`lefthook.yml`](https://github.com/karmaniverous/npm-package-template-ts/tree/main/lefthook.yml). (Lefthook looks for `scripts` in `repo-tools`, not in your repo.) To activate this functionality, be sure to run `npx lefthook install` after cloning the repository & installing dependencies!
+Add hooks of your own as `commands` in [`lefthook.yml`](https://github.com/karmaniverous/npm-package-template-ts/tree/main/lefthook.yml). (Script files in `.lefthook` won't run, because the shared hooks set `source_dir` to `repo-tools`.) To activate this functionality, be sure to run `npx lefthook install` after cloning the repository & installing dependencies!
 
 ## API Documentation
 
