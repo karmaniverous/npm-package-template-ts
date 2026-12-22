@@ -7,46 +7,31 @@
     "url": "https://github.com/karmaniverous/npm-package-template-ts/issues"
   },
   "dependencies": {
-    "commander": "^15.0.0"
+    "commander": "^15.1.0"
   },
   "description": "A feature-rich NPM package template for TypeScript projects.",
   "devDependencies": {
-    "@commander-js/extra-typings": "^15.0.0",
-    "@dotenvx/dotenvx": "^2.24.0",
-    "@eslint/js": "^10.0.1",
-    "@rollup/plugin-alias": "^6.0.0",
-    "@rollup/plugin-commonjs": "^29.0.3",
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-node-resolve": "^16.0.3",
-    "@rollup/plugin-typescript": "^12.3.0",
-    "@types/fs-extra": "^11.0.4",
-    "@types/node": "^25.0.3",
-    "@vitest/coverage-v8": "^5.0.0",
-    "@vitest/eslint-plugin": "^1.6.27",
-    "git-cliff": "^2.13.1",
-    "eslint": "^10.10.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.6",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
-    "eslint-plugin-tsdoc": "^0.5.2",
-    "fs-extra": "^11.4.0",
-    "knip": "^6.35.1",
-    "lefthook": "^2.1.12",
-    "prettier": "^3.9.6",
-    "release-it": "^21.0.2",
-    "rimraf": "^6.1.3",
-    "rollup": "^4.63.1",
-    "rollup-plugin-dts": "^6.5.1",
-    "tslib": "^2.8.1",
+    "@commander-js/extra-typings": "^15.1.0",
+    "@dotenvx/dotenvx": "^2.38.2",
+    "@karmaniverous/repo-tools": "^0.1.0",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "git-cliff": "^2.14.2",
+    "knip": "^6.57.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "release-it": "^21.3.0",
+    "rimraf": "^6.1.6",
+    "rollup": "^4.71.1",
     "typedoc": "^0.28.20",
     "typedoc-plugin-mdn-links": "^5.1.1",
     "typedoc-plugin-replace-text": "^4.2.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.70.0",
-    "vitest": "^5.0.0"
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   },
   "exports": {
     ".": {
@@ -72,42 +57,9 @@
   "main": "dist/index.js",
   "module": "dist/index.js",
   "name": "@karmaniverous/npm-package-template-ts",
+  "prettier": "@karmaniverous/repo-tools/prettier",
   "publishConfig": {
     "access": "public"
-  },
-  "release-it": {
-    "git": {
-      "changelog": "npx git-cliff --unreleased --strip header",
-      "commitMessage": "chore: release v${version}",
-      "requireBranch": "main"
-    },
-    "github": {
-      "release": true,
-      "releaseName": "${name.split('/').pop()}@${version}",
-      "releaseNotes": "npx git-cliff --tag ${version} --unreleased --strip header"
-    },
-    "hooks": {
-      "after:init": [
-        "npm run lint",
-        "npm run typecheck",
-        "npm run test",
-        "npm run knip",
-        "npm run build"
-      ],
-      "after:release": [
-        "git switch -c release/${version}",
-        "git push -u origin release/${version}",
-        "git switch ${branchName}"
-      ],
-      "after:bump": [
-        "npx git-cliff --tag ${version} -o CHANGELOG.md",
-        "npm run docs",
-        "git add CHANGELOG.md"
-      ]
-    },
-    "npm": {
-      "publish": true
-    }
   },
   "repository": {
     "type": "git",
@@ -115,16 +67,20 @@
   },
   "scripts": {
     "build": "rimraf dist && rollup --config rollup.config.ts --configPlugin \"typescript={incremental:false,outputToFilesystem:false}\"",
-    "changelog": "git-cliff -o CHANGELOG.md",
+    "changelog": "repo-tools changelog",
     "diagrams": "cd diagrams/src && plantuml -tpng -o ../out -r .",
     "docs": "typedoc",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
     "knip": "knip",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "release": "dotenvx run -f .env.local -- release-it",
-    "release:pre": "dotenvx run -f .env.local -- release-it --no-git.requireBranch --github.prerelease --preRelease",
+    "release:pre": "dotenvx run -f .env.local -- release-it --github.preRelease --preRelease --no-git.requireBranch",
+    "sync": "repo-tools sync",
     "test": "vitest run",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "verify": "npm run sync -- --check && npm run format && npm run lint && npm run typecheck && npm run knip && npm run test && npm run build --if-present && npm run docs --if-present && npm run verify:repo --if-present"
   },
   "type": "module",
   "types": "dist/index.d.ts",

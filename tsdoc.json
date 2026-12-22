@@ -1,5 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+  // The tags TypeDoc adds to TSDoc's own, as its tsdoc.json defines them.
   "noStandardTags": false,
   "tagDefinitions": [
     {
@@ -8,6 +9,10 @@
     },
     {
       "tagName": "@module",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@mergeModuleWith",
       "syntaxKind": "block"
     },
     {
@@ -43,6 +48,11 @@
       "allowMultiple": true
     },
     {
+      "tagName": "@disableGroups",
+      "syntaxKind": "modifier",
+      "allowMultiple": false
+    },
+    {
       "tagName": "@category",
       "syntaxKind": "block",
       "allowMultiple": true
@@ -62,6 +72,10 @@
     },
     {
       "tagName": "@class",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@abstract",
       "syntaxKind": "modifier"
     },
     {
@@ -97,9 +111,42 @@
       "syntaxKind": "modifier"
     },
     {
+      "tagName": "@expand",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@preventExpand",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@expandType",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@inline",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@preventInline",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@inlineType",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@primaryExport",
+      "syntaxKind": "modifier"
+    },
+    {
       "tagName": "@template",
       "syntaxKind": "block",
       "allowMultiple": true
+    },
+    {
+      "tagName": "@this",
+      "syntaxKind": "block",
+      "allowMultiple": false
     },
     {
       "tagName": "@linkcode",
@@ -112,11 +159,25 @@
       "allowMultiple": true
     },
     {
+      "tagName": "@include",
+      "syntaxKind": "inline",
+      "allowMultiple": true
+    },
+    {
+      "tagName": "@includeCode",
+      "syntaxKind": "inline",
+      "allowMultiple": true
+    },
+    {
       "tagName": "@private",
       "syntaxKind": "modifier"
     },
     {
       "tagName": "@protected",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@reexport",
       "syntaxKind": "modifier"
     },
     {
@@ -148,6 +209,10 @@
       "syntaxKind": "modifier"
     },
     {
+      "tagName": "@function",
+      "syntaxKind": "modifier"
+    },
+    {
       "tagName": "@showCategories",
       "syntaxKind": "modifier"
     },
@@ -166,6 +231,18 @@
     {
       "tagName": "@hideconstructor",
       "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@summary",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@useDeclaredType",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@sortStrategy",
+      "syntaxKind": "block"
     }
   ]
 }
