@@ -1,0 +1,24 @@
+name: Trial
+on:
+  push:
+    branches: [claude/project-thread-lkb6ot]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+permissions:
+  contents: read
+  packages: read
+  id-token: write
+jobs:
+  ci:
+    uses: ./.github/workflows/trial-ci.yml
+    secrets: inherit
+    with:
+      package-commands: '["npm run verify"]'
+      docs-commands: '[]'
+  deploy:
+    needs: ci
+    uses: ./.github/workflows/trial-deploy.yml
+    secrets: inherit
+    with:
+      environments: '{ "main": "prod", "claude/*": "*" }'
+      deploy-command: echo "deploying to $STAGE"

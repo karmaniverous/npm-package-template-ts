@@ -1,0 +1,99 @@
+# acme/ci/.github/workflows/ci.yml
+name: trial-ci
+
+on:
+  workflow_call:
+    inputs:
+      # Not required here: ci-detect refuses a caller that leaves it out. If
+      # GitHub did, no job would start, and a required check would wait for ever.
+      package-commands:
+        type: string
+        required: false
+      docs-commands:
+        type: string
+        required: false
+    secrets:
+      READ_PACKAGES_TOKEN:
+        required: false
+
+permissions: {}
+
+jobs:
+  detect:
+    name: Detect
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.detect.outputs.sha }}
+      matrix: ${{ steps.detect.outputs.matrix }}
+      package-script: ${{ steps.detect.outputs.package-script }}
+      jobs: ${{ steps.detect.outputs.jobs }}
+      scan-base: ${{ steps.detect.outputs.scan-base }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: detect
+        uses: karmaniverous/ci/.github/actions/ci-detect@v1
+        with:
+          package-commands: ${{ inputs.package-commands }}
+          docs-commands: ${{ inputs.docs-commands }}
+
+  scan:
+    name: Scan
+    needs: detect
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'scan')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.detect.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: karmaniverous/ci/.github/actions/ci-secret-scan@v1
+        with:
+          base: ${{ needs.detect.outputs.scan-base }}
+      - if: ${{ !cancelled() }}
+        uses: karmaniverous/ci/.github/actions/ci-npm-audit@v1
+
+  checks:
+    name: Checks (${{ matrix.os }}, Node ${{ matrix.node }})
+    needs: detect
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'checks')
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.detect.outputs.matrix) }}
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.detect.outputs.sha }}
+          persist-credentials: false
+      - uses: karmaniverous/ci/.github/actions/ci-setup@v1
+        with:
+          node-version: ${{ matrix.node }}
+          token: ${{ secrets.READ_PACKAGES_TOKEN || github.token }}
+      # Your own sign-in or services go here.
+      - run: ${{ needs.detect.outputs.package-script }}
+        shell: bash
+      # Private registry settings for the pack check go here.
+      - if: matrix.pack
+        uses: karmaniverous/ci/.github/actions/ci-pack@v1
+
+  result:
+    name: Result
+    needs: [detect, scan, checks]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: karmaniverous/ci/.github/actions/ci-result@v1
+        with:
+          needs: ${{ toJSON(needs) }}
+          planned: ${{ needs.detect.outputs.jobs }}

@@ -1,0 +1,61 @@
+# acme/ci/.github/workflows/deploy.yml
+name: deploy
+
+on:
+  workflow_call:
+    inputs:
+      environments:
+        description: Branch patterns to environments, as JSON.
+        type: string
+        default: |
+          { "main": "prod", "dev": "dev", "release/**": "test", "preview/*": "*" }
+      deploy-command:
+        type: string
+        required: true
+    secrets:
+      READ_PACKAGES_TOKEN:
+        required: false
+
+permissions: {}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      environment: ${{ steps.environment.outputs.environment }}
+      deploy: ${{ steps.environment.outputs.deploy }}
+    steps:
+      - id: environment
+        uses: karmaniverous/ci/.github/actions/ci-environment@v1
+        with:
+          environments: ${{ inputs.environments }}
+
+  deploy:
+    needs: plan
+    if: needs.plan.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-${{ needs.plan.outputs.environment }}
+      queue: max
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: karmaniverous/ci/.github/actions/ci-setup@v1
+        with:
+          node-version: '24'
+          token: ${{ secrets.READ_PACKAGES_TOKEN || github.token }}
+      # Sign in to the cloud here: id-token lets a role trust this run.
+      - uses: karmaniverous/ci/.github/actions/ci-deploy-gate@v1
+        with:
+          command: ./scripts/count-deploys.sh
+          limit: 8
+      - uses: karmaniverous/ci/.github/actions/ci-superseded@v1
+      - run: ${{ inputs.deploy-command }}
+        shell: bash
+        env:
+          STAGE: ${{ needs.plan.outputs.environment }}
