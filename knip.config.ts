@@ -9,6 +9,12 @@ import { createKnipConfig } from '@karmaniverous/repo-tools/knip';
 
 export default createKnipConfig({
   root: import.meta.dirname,
-  // The `diagrams` script runs a PlantUML you install yourself.
-  overrides: { '.': { ignoreBinaries: ['plantuml'] } },
+  overrides: {
+    '.': {
+      // Every folder's index.ts may be an entry point of the package.
+      entry: ['src/**/index.ts'],
+      // The `diagrams` script runs a PlantUML you install yourself.
+      ignoreBinaries: ['plantuml'],
+    },
+  },
 });
