@@ -13,7 +13,7 @@
   "devDependencies": {
     "@commander-js/extra-typings": "^15.1.0",
     "@dotenvx/dotenvx": "^2.38.2",
-    "@karmaniverous/repo-tools": "^0.1.0",
+    "@karmaniverous/repo-tools": "^0.3.0",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",

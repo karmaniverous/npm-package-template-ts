@@ -199,7 +199,7 @@ The release process comes from [`repo-tools`](https://github.com/karmaniverous/r
 
 [git-cliff](https://git-cliff.org/) generates `CHANGELOG.md` and your GitHub release notes from your commit history. You never edit the changelog by hand. Run `npm run changelog` to regenerate it on demand; `npm run release` does it for you.
 
-Commits are sorted into groups (Features, Bug Fixes, Hotfixes, Security, Refactoring, Performance, Documentation, Testing, Styling, Build & CI, Reverts, Chores) by the first word of the commit message. Merge commits, release commits & dependency bumps are left out. A dependency bump is any commit scoped `(deps)` or `(deps-dev)` (e.g. Dependabot's `chore(deps): bump foo`), or typed `dep:`/`deps:`. Anything unrecognized lands in **Other**.
+Commits are sorted into groups (Features, Bug Fixes, Hotfixes, Security, Refactoring, Performance, Documentation, Testing, Styling, Build & CI, Reverts, Chores, Dependencies) by the first word of the commit message. Merge commits & release commits are left out. Dependency bumps go under **Dependencies**, whatever their first word: any commit scoped `(deps)` or `(deps-dev)` (e.g. Dependabot's `chore(deps): bump foo`), or typed `dep:`/`deps:`. Anything unrecognized lands in **Other**.
 
 ### Why the parsers are permissive
 
