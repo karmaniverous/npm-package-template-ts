@@ -250,7 +250,7 @@ Add hooks of your own as `commands` in [`lefthook.yml`](https://github.com/karma
 
 ## API Documentation
 
-If you've been careful to document your code according to [TSDoc](https://tsdoc.org/) conventions, then when you run `npm run docs`, [TypeDoc](https://typedoc.org/) will generate API documentation and wrap it up with your README file in browsable form. It fails on any warning, such as an exported function with no TSDoc comment, and so does `npm run verify`.
+If you've been careful to document your code according to [TSDoc](https://tsdoc.org/) conventions, then when you run `npm run docs`, [TypeDoc](https://typedoc.org/) will generate API documentation and wrap it up with your README file in browsable form. It fails on any warning, such as an exported function or property with no TSDoc comment, and so does `npm run verify`.
 
 [CI](#continuous-integration) deploys the docs to GitHub Pages on every release. The home page shows the current release.
 
