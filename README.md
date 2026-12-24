@@ -90,7 +90,7 @@ Given that your underlying library is solid, wrapping it into a CLI is fairly st
 1. The `bin` field in [`package.json`](https://github.com/karmaniverous/npm-package-template-ts/tree/main/package.json) must specifically reference each of these compiled CLI commands. On installation, you can then execute your CLI command like this:
 
 ```bash
-> npx mycli      # if installed locally
+> npx --no mycli # if installed locally
 
 > mycli          # if installed globally
 
@@ -232,7 +232,7 @@ The `secrets: inherit` line in the workflow file only matters for a package that
 
 ## Validating Your Package
 
-After a build, `npx repo-tools pack-check` runs the same package check as CI. It packs your package, installs the tarball in a scratch project, loads every entry point, runs each CLI's `--help`, and type-checks a strict consumer.
+After a build, `npx --no repo-tools pack-check` runs the same package check as CI. It packs your package, installs the tarball in a scratch project, loads every entry point, runs each CLI's `--help`, and type-checks a strict consumer.
 
 You can also use [this awesome utility](https://arethetypeswrong.github.io/) to validate that the types in your package are actually accessible in key target development environments.
 
