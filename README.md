@@ -215,7 +215,7 @@ The parsers, which live in `repo-tools`, deliberately accept a broad range of co
 
 The [CI workflow](https://github.com/karmaniverous/npm-package-template-ts/tree/main/.github/workflows/ci.yml) calls [`karmaniverous/ci`](https://github.com/karmaniverous/ci), which runs on every pull request, on each push to `main` or a release branch, and on every release tag. It:
 
-- runs `npm run verify` on Linux & Windows, on the lowest Node version `engines.node` allows and the one in `.nvmrc`;
+- runs `npm run verify` on Linux & Windows, on the lowest Node version `engines.node` allows, and on the one in `.nvmrc` too if that is a different major version;
 - packs your package and proves that it installs, loads, type-checks & starts its CLIs;
 - scans your Git history for live secrets, and your runtime dependencies for serious advisories (both also run every week);
 - publishes your [API documentation](#api-documentation) when you release.
